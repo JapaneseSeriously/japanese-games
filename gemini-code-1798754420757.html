@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Омикудзи 2027 | おみくじ</title>
+
+  <meta property="og:title" content="Омикудзи 2027 — вытяни своё предсказание" />
+  <meta property="og:description" content="Тёплое японское новогоднее гадание на 2027 год с переключением на японский и фуриганой." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700;900&family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+  <style>
+    :root {
+      --bg-warm: #f3eadc;
+      --bg-deep: #e8dcc8;
+      --paper: #fffaf0;
+      --vermilion: #b93326;
+      --vermilion-dark: #922419;
+      --vermilion-soft: rgba(185, 51, 38, 0.12);
+      --gold: #b88b3b;
+      --gold-light: #e2c88d;
+      --ink: #312822;
+      --ink-muted: #706054;
+      --pine: #2e5b46;
+      --border: #d8c8af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-warm);
+      /* Традиционный мягкий узор сэйгайха (волны) */
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(255, 248, 232, 0.9), transparent 65%),
+        radial-gradient(circle at 100% 100%, rgba(184, 139, 59, 0.12), transparent 50%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' viewBox='0 0 64 32'%3E%3Cpath d='M0 32c0-17.673 14.327-32 32-32s32 14.327 32 32' fill='none' stroke='%23c8b28d' stroke-opacity='0.28' stroke-width='1.2'/%3E%3Cpath d='M8 32c0-13.255 10.745-24 24-24s24 10.745 24 24' fill='none' stroke='%23c8b28d' stroke-opacity='0.2' stroke-width='1.2'/%3E%3Cpath d='M16 32c0-8.837 7.163-16 16-16s16 7.163 16 16' fill='none' stroke='%23c8b28d' stroke-opacity='0.18' stroke-width='1.2'/%3E%3C/svg%3E");
+      color: var(--ink);
+      font-family: 'Montserrat', 'Noto Sans JP', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 14px 40px;
+    }
+
+    /* Верхняя панель переключателей */
+    .top-bar {
+      width: 100%;
+      max-width: 430px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 10;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255, 250, 240, 0.85);
+      border-radius: 999px;
+      padding: 3px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(49, 40, 34, 0.06);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--vermilion);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(185, 51, 38, 0.28);
+    }
+
+    .furigana-toggle {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      user-select: none;
+      background: rgba(255, 250, 240, 0.85);
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(49, 40, 34, 0.06);
+    }
+
+    .furigana-toggle.visible {
+      display: inline-flex;
+    }
+
+    .furigana-toggle input {
+      accent-color: var(--vermilion);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    ruby rt {
+      font-size: 0.62em;
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+
+    .btn-primary ruby rt,
+    .btn-pine ruby rt,
+    .toast ruby rt {
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    body.hide-furigana ruby rt {
+      display: none;
+    }
+
+    /* Основная открытка-контейнер */
+    .postcard {
+      width: 100%;
+      max-width: 430px;
+      background: var(--paper);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow:
+        0 14px 36px rgba(68, 47, 29, 0.12),
+        inset 0 0 0 6px var(--paper),
+        inset 0 0 0 7px rgba(184, 139, 59, 0.45);
+      padding: 24px 20px 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Декоративная веточка сосны и ягод нантэн в правом верхнем углу */
+    .corner-branch {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 118px;
+      height: 118px;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    /* Декоративное солнышко (хинодэ) на фоне */
+    .rising-sun {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(185, 51, 38, 0.14) 0%, rgba(185, 51, 38, 0.04) 60%, transparent 72%);
+      pointer-events: none;
+    }
+
+    /* Шнурок мидзухики */
+    .mizuhiki {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .new-year-badge {
+      display: inline-block;
+      font-family: 'Noto Serif JP', serif;
+      font-size: 11.5px;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .header h1 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--vermilion);
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      max-width: 330px;
+      margin: 0 auto;
+    }
+
+    /* Сцена с коробочкой */
+    .stage {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 0 4px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .box-wrapper {
+      position: relative;
+      width: 170px;
+      height: 215px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      margin-bottom: 22px;
+    }
+
+    .box-shadow {
+      position: absolute;
+      bottom: 4px;
+      width: 112px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(49, 40, 34, 0.2) 0%, transparent 72%);
+      z-index: 0;
+    }
+
+    .stick {
+      position: absolute;
+      width: 16px;
+      height: 122px;
+      background: linear-gradient(90deg, #e5cc99, #f7ebd2, #d4b47c);
+      border: 1px solid #ab8951;
+      border-radius: 3px 3px 0 0;
+      top: 50px;
+      z-index: 1;
+      transform: translateY(45px);
+      opacity: 0;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 8px;
+      font-family: 'Noto Serif JP', serif;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--vermilion);
+      writing-mode: vertical-rl;
+    }
+
+    .stick.pop {
+      transform: translateY(-28px);
+      opacity: 1;
+    }
+
+    .omikuji-box {
+      position: relative;
+      z-index: 2;
+      width: 132px;
+      height: 178px;
+      transform-origin: center bottom;
+      cursor: pointer;
+    }
+
+    .omikuji-box.shaking {
+      animation: shakeBox 0.16s ease-in-out infinite;
+    }
+
+    @keyframes shakeBox {
+      0% { transform: rotate(0deg) translateY(0); }
+      25% { transform: rotate(-6deg) translateY(-6px); }
+      50% { transform: rotate(0deg) translateY(-10px); }
+      75% { transform: rotate(6deg) translateY(-6px); }
+      100% { transform: rotate(0deg) translateY(0); }
+    }
+
+    /* Кнопки */
+    .btn {
+      width: 100%;
+      max-width: 300px;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 22px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--vermilion), var(--vermilion-dark));
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(185, 51, 38, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #c6392b, #872016);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.75;
+      cursor: wait;
+    }
+
+    .btn-secondary {
+      background: #fbf5ea;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .btn-pine {
+      background: linear-gradient(135deg, #356a52, var(--pine));
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(46, 91, 70, 0.28);
+    }
+
+    /* Карточка-свиток (Результат) */
+    .result-wrapper {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+      animation: unroll 0.5s ease-out;
+    }
+
+    .result-wrapper.active {
+      display: flex;
+    }
+
+    @keyframes unroll {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .fortune-card {
+      width: 100%;
+      background: #fffdf8;
+      border: 2px solid var(--vermilion);
+      border-radius: 6px;
+      padding: 6px;
+      box-shadow: 0 10px 26px rgba(49, 40, 34, 0.1);
+      position: relative;
+    }
+
+    .fortune-card.tie-out {
+      animation: tieAway 0.75s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards;
+    }
+
+    @keyframes tieAway {
+      0% { transform: scale(1) rotate(0deg); opacity: 1; }
+      40% { transform: scale(0.88, 0.22) rotate(-2deg); opacity: 0.9; }
+      100% { transform: scale(0.15) translateY(-140px) rotate(12deg); opacity: 0; }
+    }
+
+    .fortune-inner {
+      border: 1px solid rgba(185, 51, 38, 0.35);
+      padding: 20px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    /* Красная печать ханко */
+    .hanko-stamp {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid var(--vermilion);
+      border-radius: 4px;
+      color: var(--vermilion);
+      font-family: 'Noto Serif JP', serif;
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1.1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      justify-items: center;
+      padding: 2px;
+      opacity: 0.82;
+      transform: rotate(-4deg);
+    }
+
+    .fortune-number {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      width: 68%;
+    }
+
+    .fortune-rank {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--vermilion);
+      line-height: 1.12;
+      margin-bottom: 4px;
+    }
+
+    .fortune-rank.is-kyo {
+      color: #544c47;
+    }
+
+    .fortune-reading {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .fortune-sections {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 18px;
+    }
+
+    .f-item {
+      border-top: 1px dashed rgba(184, 139, 59, 0.45);
+      padding-top: 10px;
+    }
+
+    .f-item:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .f-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--vermilion);
+      margin-bottom: 4px;
+    }
+
+    .f-text {
+      font-size: 13.8px;
+      line-height: 1.62;
+      color: var(--ink);
+    }
+
+    .card-footer {
+      width: 100%;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .channel-brand {
+      font-weight: 700;
+      color: var(--vermilion);
+      letter-spacing: 0.02em;
+    }
+
+    .actions {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+      align-items: center;
+    }
+
+    .actions-row {
+      width: 100%;
+      max-width: 340px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .actions-row .btn {
+      font-size: 13px;
+      padding: 11px 10px;
+    }
+
+    .tied-banner {
+      display: none;
+      width: 100%;
+      background: #edf4ef;
+      border: 1.5px solid var(--pine);
+      border-radius: 12px;
+      padding: 20px 18px;
+      text-align: center;
+      margin-top: 12px;
+      animation: unroll 0.4s ease-out;
+    }
+
+    .tied-banner.active {
+      display: block;
+    }
+
+    .tied-banner h3 {
+      color: var(--pine);
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .tied-banner p {
+      font-size: 13.5px;
+      line-height: 1.58;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .postcard-footer {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+      font-family: 'Noto Serif JP', serif;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="lang-switch" role="group" aria-label="Language switch">
+      <button type="button" class="lang-btn active" id="btnLangRu">RU</button>
+      <button type="button" class="lang-btn" id="btnLangJa">日本語</button>
+    </div>
+
+    <label class="furigana-toggle" id="furiganaWrap">
+      <input type="checkbox" id="furiganaCheck" checked />
+      <span>ふりがな</span>
+    </label>
+  </div>
+
+  <div class="postcard">
+    <div class="rising-sun"></div>
+
+    <!-- Веточка сосны и красные ягоды нантэн -->
+    <svg class="corner-branch" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M120 18C96 24 72 34 46 58" stroke="#4f3d2f" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M88 28C82 40 78 52 76 62" stroke="#4f3d2f" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- Иголочки сосны -->
+      <g stroke="#2e5b46" stroke-width="1.6" stroke-linecap="round">
+        <line x1="108" y1="20" x2="96" y2="4"/>
+        <line x1="108" y1="20" x2="108" y2="2"/>
+        <line x1="108" y1="20" x2="118" y2="6"/>
+        <line x1="94" y1="26" x2="78" y2="10"/>
+        <line x1="94" y1="26" x2="88" y2="6"/>
+        <line x1="94" y1="26" x2="98" y2="10"/>
+        <line x1="72" y1="38" x2="54" y2="24"/>
+        <line x1="72" y1="38" x2="62" y2="18"/>
+        <line x1="72" y1="38" x2="72" y2="20"/>
+        <line x1="56" y1="50" x2="36" y2="42"/>
+        <line x1="56" y1="50" x2="42" y2="32"/>
+        <line x1="56" y1="50" x2="48" y2="66"/>
+      </g>
+      <!-- Ягоды нантэн -->
+      <circle cx="76" cy="60" r="4.2" fill="#b93326"/>
+      <circle cx="84" cy="56" r="4" fill="#c94032"/>
+      <circle cx="78" cy="50" r="3.6" fill="#a82c20"/>
+      <circle cx="69" cy="54" r="3.4" fill="#b93326"/>
+    </svg>
+
+    <!-- Красная ленточка мидзухики -->
+    <div class="mizuhiki">
+      <svg width="110" height="24" viewBox="0 0 110 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 12H36C44 12 46 3 55 12C64 21 66 12 74 12H108" stroke="#b93326" stroke-width="1.6"/>
+        <path d="M2 15H36C44 15 46 21 55 12C64 3 66 15 74 15H108" stroke="#b88b3b" stroke-width="1.4"/>
+        <circle cx="55" cy="12" r="3.5" fill="#b93326"/>
+      </svg>
+    </div>
+
+    <div class="header">
+      <div class="new-year-badge" id="uiBadge">謹賀新年 • 2027</div>
+      <h1 id="uiTitle">Омикудзи 2027</h1>
+      <p id="uiSubtitle">Мысленно задайте вопрос или просто подумайте о 2027 годе — и потрясите коробочку.</p>
+    </div>
+
+    <!-- Экран 1: Коробочка -->
+    <div class="stage" id="stageScreen">
+      <div class="box-wrapper">
+        <div class="box-shadow"></div>
+        <div class="stick" id="fortuneStick">第壱番</div>
+        <div class="omikuji-box" id="omikujiBox" title="Потрясти">
+          <svg viewBox="0 0 132 178" width="132" height="178" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="20,24 112,24 124,40 8,40" fill="#a8794b" stroke="#5e4024" stroke-width="2" />
+            <ellipse cx="66" cy="24" rx="14" ry="4" fill="#3a2818" />
+            <polygon points="8,40 42,40 42,158 14,152" fill="#c79766" stroke="#5e4024" stroke-width="1.5" />
+            <rect x="42" y="40" width="48" height="118" fill="#dcaf7e" stroke="#5e4024" stroke-width="1.5" />
+            <polygon points="90,40 124,40 118,152 90,158" fill="#b28252" stroke="#5e4024" stroke-width="1.5" />
+            <!-- Золотой ободок -->
+            <rect x="42" y="40" width="48" height="4" fill="#b88b3b" opacity="0.6" />
+            <polygon points="10,152 122,152 116,168 16,168" fill="#8b623a" stroke="#5e4024" stroke-width="2" />
+            <!-- Белая бумажка -->
+            <rect x="51" y="56" width="30" height="84" rx="2" fill="#fffaf0" stroke="#b93326" stroke-width="1.5" />
+            <text x="66" y="76" font-family="Noto Serif JP, serif" font-size="16" font-weight="700" fill="#b93326" text-anchor="middle">お</text>
+            <text x="66" y="96" font-family="Noto Serif JP, serif" font-size="16" font-weight="700" fill="#b93326" text-anchor="middle">み</text>
+            <text x="66" y="116" font-family="Noto Serif JP, serif" font-size="16" font-weight="700" fill="#b93326" text-anchor="middle">く</text>
+            <text x="66" y="135" font-family="Noto Serif JP, serif" font-size="16" font-weight="700" fill="#b93326" text-anchor="middle">じ</text>
+          </svg>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="drawBtn">Потрясти коробочку</button>
+    </div>
+
+    <!-- Экран 2: Результат -->
+    <div class="result-wrapper" id="resultScreen">
+      <div class="fortune-card" id="fortuneCard">
+        <div class="fortune-inner">
+          <div class="hanko-stamp">
+            <span>二</span><span>〇</span>
+            <span>二</span><span>七</span>
+          </div>
+
+          <div class="fortune-number" id="fNumber">№ 12</div>
+          <div class="fortune-rank" id="fRank">大吉</div>
+          <div class="fortune-reading" id="fReading">Дайкити — Великая удача</div>
+
+          <div class="fortune-sections" id="fSections"></div>
+
+          <div class="card-footer">
+            <span>2027 • おみくじ</span>
+            <span class="channel-brand">Telegram: @japanese_seriously</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tied-banner" id="tiedBanner">
+        <h3 id="tiedTitle">Неудача оставлена в храме!</h3>
+        <p id="tiedText">Вы аккуратно привязали бумажку к сосновой ветке. Всё плохое осталось там — теперь можно спокойно тянуть новое предсказание, и в этот раз удача точно будет на вашей стороне.</p>
+        <button type="button" class="btn btn-primary" id="redrawAfterTieBtn">Вытянуть удачное предсказание</button>
+      </div>
+
+      <div class="actions" id="cardActions">
+        <button type="button" class="btn btn-pine hidden" id="tieBtn">Привязать к сосновой ветке</button>
+
+        <div class="actions-row">
+          <button type="button" class="btn btn-secondary" id="copyBtn">Скопировать</button>
+          <button type="button" class="btn btn-secondary" id="saveBtn">Сохранить PNG</button>
+        </div>
+
+        <button type="button" class="btn btn-secondary" id="retryBtn">Потянуть ещё раз</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="postcard-footer">良いお年を • Тёплого нового года</div>
+  <div class="toast" id="toast">Скопировано!</div>
+
+  <script>
+    const CHANNEL_HANDLE = '@japanese_seriously';
+    document.querySelector('.channel-brand').textContent = `Telegram: ${CHANNEL_HANDLE}`;
+
+    const UI = {
+      ru: {
+        badge: '謹賀新年 • 2027',
+        title: 'Омикудзи 2027',
+        subtitle: 'Мысленно задайте вопрос или просто подумайте о 2027 годе — и потрясите коробочку.',
+        drawBtn: 'Потрясти коробочку',
+        drawing: 'Трясём...',
+        copyBtn: 'Скопировать',
+        saveBtn: 'Сохранить PNG',
+        retryBtn: 'Потянуть ещё раз',
+        tieBtn: 'Привязать к сосновой ветке',
+        tiedTitle: 'Неудача оставлена в храме!',
+        tiedText: 'Вы аккуратно привязали бумажку к сосновой ветке. Всё плохое осталось там — теперь можно тянуть новое предсказание, и удача точно будет на вашей стороне.',
+        redrawAfterTieBtn: 'Вытянуть удачное предсказание',
+        copiedToast: 'Скопировано для комментариев!',
+        savedToast: 'Картинка сохранена!',
+        labels: {
+          mood: 'Общий настрой',
+          study: 'Японский и дела',
+          travel: 'Путешествия и встречи',
+          tip: 'Маленький совет'
+        }
+      },
+      ja: {
+        badge: '<ruby>謹賀新年<rt>きんがしんねん</rt></ruby> • 2027',
+        title: 'おみくじ 2027',
+        subtitle: '<ruby>心<rt>こころ</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>質問<rt>しつもん</rt></ruby>を<ruby>思<rt>おも</rt></ruby>い<ruby>浮<rt>う</rt></ruby>かべて、<ruby>箱<rt>はこ</rt></ruby>を<ruby>振<rt>ふ</rt></ruby>りましょう。',
+        drawBtn: '<ruby>箱<rt>はこ</rt></ruby>を<ruby>振<rt>ふ</rt></ruby>る',
+        drawing: '<ruby>振<rt>ふ</rt></ruby>っています…',
+        copyBtn: 'コピー',
+        saveBtn: '<ruby>画像<rt>がぞう</rt></ruby>を<ruby>保存<rt>ほぞん</rt></ruby>',
+        retryBtn: 'もう<ruby>一度<rt>いちど</rt></ruby><ruby>引<rt>ひ</rt></ruby>く',
+        tieBtn: '<ruby>松<rt>まつ</rt></ruby>の<ruby>枝<rt>えだ</rt></ruby>に<ruby>結<rt>むす</rt></ruby>ぶ',
+        tiedTitle: '<ruby>凶<rt>きょう</rt></ruby>をお<ruby>寺<rt>てら</rt></ruby>に<ruby>置<rt>お</rt></ruby>いてきました！',
+        tiedText: '<ruby>木<rt>き</rt></ruby>の<ruby>枝<rt>えだ</rt></ruby>にきれいに<ruby>結<rt>むす</rt></ruby>びました。<ruby>悪<rt>わる</rt></ruby>いことはここに<ruby>残<rt>のこ</rt></ruby>して、もう<ruby>一度<rt>いちど</rt></ruby><ruby>引<rt>ひ</rt></ruby>きましょう。<ruby>次<rt>つぎ</rt></ruby>はきっと<ruby>良<rt>よ</rt></ruby>い<ruby>結果<rt>けっか</rt></ruby>です！',
+        redrawAfterTieBtn: '<ruby>新<rt>あたら</rt></ruby>しいおみくじを<ruby>引<rt>ひ</rt></ruby>く',
+        copiedToast: 'コピーしました！',
+        savedToast: '<ruby>画像<rt>がぞう</rt></ruby>を<ruby>保存<rt>ほぞん</rt></ruby>しました！',
+        labels: {
+          mood: '<ruby>全体<rt>ぜんたい</rt></ruby>の<ruby>運勢<rt>うんせい</rt></ruby>',
+          study: '<ruby>勉強<rt>べんきょう</rt></ruby>・<ruby>仕事<rt>しごと</rt></ruby>',
+          travel: '<ruby>旅行<rt>りょこう</rt></ruby>・<ruby>出会<rt>であ</rt></ruby>い',
+          tip: 'ラッキーアドバイス'
+        }
+      }
+    };
+
+    const FORTUNES = [
+      {
+        num: 1,
+        rankKanji: '大吉',
+        isBad: false,
+        ru: {
+          reading: 'Дайкити — Великая удача',
+          mood: '2027-й откроет перед вами зелёную волну. Всё, за что вы возьмётесь с улыбкой, будет получаться быстрее, чем ожидалось.',
+          study: 'Кандзи сами начнут узнавать вас в лицо! Если откладывали новый уровень или проект — весна даст отличный старт.',
+          travel: 'Спонтанные поездки и случайные разговоры принесут самые тёплые воспоминания года.',
+          tip: 'Не стесняйтесь хвалить себя даже за маленькие победы — и пейте вкусный чай.'
+        },
+        ja: {
+          reading: 'だいきち（<ruby>大<rt>だい</rt></ruby>ラッキー！）',
+          mood: '2027<ruby>年<rt>ねん</rt></ruby>は<ruby>最高<rt>さいこう</rt></ruby>のスタートです。<ruby>笑顔<rt>えがお</rt></ruby>で<ruby>始<rt>はじ</rt></ruby>めたことは、きっとうまくいきます。',
+          study: '<ruby>漢字<rt>かんじ</rt></ruby>が<ruby>急<rt>きゅう</rt></ruby>に<ruby>覚<rt>おぼ</rt></ruby>えやすくなります！<ruby>新<rt>あたら</rt></ruby>しい<ruby>目標<rt>もくひょう</rt></ruby>にチャレンジするチャンスです。',
+          travel: '<ruby>突然<rt>とつぜん</rt></ruby>のおでかけや<ruby>新<rt>あたら</rt></ruby>しい<ruby>出会<rt>であ</rt></ruby>いが、<ruby>今年<rt>ことし</rt></ruby>の<ruby>楽<rt>たの</rt></ruby>しい<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>で</rt></ruby>になります。',
+          tip: '「よくがんばった！」と<ruby>自分<rt>じぶん</rt></ruby>をほめて、おいしいお<ruby>茶<rt>ちゃ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>みましょう。'
+        }
+      },
+      {
+        num: 7,
+        rankKanji: '大吉',
+        isBad: false,
+        ru: {
+          reading: 'Дайкити — Великая удача',
+          mood: 'Год, когда ваша интуиция работает точнее навигатора. Вы окажетесь в нужное время в нужном месте.',
+          study: 'Даже сложная грамматика вдруг щёлкнет и станет логичной. Самое время смело говорить — ошибки будут только милыми.',
+          travel: 'Хороший период для того, чтобы исполнить мечту о красивом маршруте или встретиться со старыми друзьями.',
+          tip: 'Записывайте классные идеи сразу — даже те, что пришли в голову в душе.'
+        },
+        ja: {
+          reading: 'だいきち（<ruby>大<rt>だい</rt></ruby>ラッキー！）',
+          mood: 'あなたの<ruby>直感<rt>ちょっかん</rt></ruby>がピカピカに<ruby>光<rt>ひか</rt></ruby>る<ruby>年<rt>とし</rt></ruby>です。タイミングがバッチリ<ruby>合<rt>あ</rt></ruby>います。',
+          study: '<ruby>難<rt>むずか</rt></ruby>しい<ruby>文法<rt>ぶんぽう</rt></ruby>も「あ、そういうことか！」と<ruby>分<rt>わ</rt></ruby>かります。<ruby>間違<rt>まちが</rt></ruby>えても<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>、どんどん<ruby>話<rt>はな</rt></ruby>しましょう。',
+          travel: '<ruby>行<rt>い</rt></ruby>きたかった<ruby>場所<rt>ばしょ</rt></ruby>や、<ruby>久<rt>ひさ</rt></ruby>しぶりの<ruby>友達<rt>ともだち</rt></ruby>との<ruby>再会<rt>さいかい</rt></ruby>にぴったりです。',
+          tip: '<ruby>思<rt>おも</rt></ruby>いついたアイデアは、すぐにメモすると<ruby>大<rt>おお</rt></ruby>きなヒントになります。'
+        }
+      },
+      {
+        num: 12,
+        rankKanji: '中吉',
+        isBad: false,
+        ru: {
+          reading: 'Тюкити — Средняя удача',
+          mood: 'Уютный и стабильный год без лишних качелей. Идеальное время, чтобы спокойно строить планы и наслаждаться процессом.',
+          study: 'Секрет успеха — по 15 минут в день, но регулярно. К концу года вы сами удивитесь, как далеко продвинулись.',
+          travel: 'Лучшие поездки случатся тогда, когда вы не будете расписывать каждый час по минутам.',
+          tip: 'Иногда лучший план на вечер — это просто лечь спать пораньше.'
+        },
+        ja: {
+          reading: 'ちゅうきち（いい<ruby>運勢<rt>うんせい</rt></ruby>）',
+          mood: '<ruby>落<rt>お</rt></ruby>ち<ruby>着<rt>つ</rt></ruby>いた、とても<ruby>居心地<rt>いごこち</rt></ruby>のいい<ruby>年<rt>とし</rt></ruby>です。あわてずに<ruby>進<rt>すす</rt></ruby>めばOKです。',
+          study: '<ruby>毎日<rt>まいにち</rt></ruby>15<ruby>分<rt>ふん</rt></ruby>のコツコツ<ruby>勉強<rt>べんきょう</rt></ruby>が<ruby>最強<rt>さいきょう</rt></ruby>です。<ruby>年末<rt>ねんまつ</rt></ruby>にはきっと<ruby>自分<rt>じぶん</rt></ruby>の<ruby>成長<rt>せいちょう</rt></ruby>にびっくりします。',
+          travel: 'スケジュールをぎっしり<ruby>決<rt>き</rt></ruby>めない<ruby>旅<rt>たび</rt></ruby>のほうが、いい<ruby>発見<rt>はっけん</rt></ruby>があります。',
+          tip: '<ruby>今日<rt>きょう</rt></ruby>のベストプランは「<ruby>早<rt>はや</rt></ruby>く<ruby>寝<rt>ね</rt></ruby>る」かもしれません。'
+        }
+      },
+      {
+        num: 19,
+        rankKanji: '中吉',
+        isBad: false,
+        ru: {
+          reading: 'Тюкити — Средняя удача',
+          mood: 'Ветер дует в спину, но иногда любит проверять, не забыли ли вы улыбнуться. Спокойствие — ваша суперсила.',
+          study: 'Вас ждёт неожиданная похвала или приятный инсайт. Учебник, который казался скучным, вдруг станет интереснее.',
+          travel: 'Новое любимое кафе или книжный магазин найдутся совсем рядом с домом.',
+          tip: 'Выбросите одну ненужную вещь со стола — вместе с ней уйдёт лишняя суета.'
+        },
+        ja: {
+          reading: 'ちゅうきち（いい<ruby>運勢<rt>うんせい</rt></ruby>）',
+          mood: 'いい<ruby>風<rt>かぜ</rt></ruby>が<ruby>吹<rt>ふ</rt></ruby>いています。<ruby>少<rt>すこ</rt></ruby>しくらいハプニングがあっても、<ruby>笑顔<rt>えがお</rt></ruby>でいればすぐ<ruby>解決<rt>かいけつ</rt></ruby>します。',
+          study: 'うれしいほめ<ruby>言葉<rt>ことば</rt></ruby>をもらえそうです。<ruby>苦手<rt>にがて</rt></ruby>だった<ruby>本<rt>ほん</rt></ruby>も、<ruby>面白<rt>おもしろ</rt></ruby>く<ruby>感<rt>かん</rt></ruby>じられる<ruby>日<rt>ひ</rt></ruby>が<ruby>来<rt>き</rt></ruby>ます。',
+          travel: '<ruby>家<rt>いえ</rt></ruby>の<ruby>近<rt>ちか</rt></ruby>くで、お<ruby>気<rt>き</rt></ruby>に<ruby>入<rt>い</rt></ruby>りのカフェや<ruby>本屋<rt>ほんや</rt></ruby>さんが<ruby>見<rt>み</rt></ruby>つかるかも。',
+          tip: '<ruby>机<rt>つくえ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>をちょっと<ruby>片付<rt>かたづ</rt></ruby>けると、<ruby>気分<rt>きぶん</rt></ruby>もスッキリします。'
+        }
+      },
+      {
+        num: 24,
+        rankKanji: '小吉',
+        isBad: false,
+        ru: {
+          reading: 'Сёкити — Малая удача',
+          mood: 'Счастье в мелочах: тёплый хлеб, зелёный светофор, вовремя пришедший автобус — в 2027-м таких моментов будет много.',
+          study: 'Не гонитесь за идеальным конспектом — лучше одна запомненная фраза, чем десять страниц «на потом».',
+          travel: 'Хорошо пойдут короткие прогулки без телефона и наушников.',
+          tip: 'Если не знаете, что выбрать — берите то, что радует глаз.'
+        },
+        ja: {
+          reading: 'しょうきち（ちっちゃなラッキー）',
+          mood: '<ruby>焼<rt>や</rt></ruby>きたてのパン、すぐ<ruby>来<rt>く</rt></ruby>るバス…そんな<ruby>小<rt>ちい</rt></ruby>さな「うれしい！」がたくさんある<ruby>年<rt>とし</rt></ruby>です。',
+          study: 'きれいなノートより、<ruby>今日<rt>きょう</rt></ruby><ruby>使<rt>つか</rt></ruby>える<ruby>一言<rt>ひとこと</rt></ruby>。<ruby>完璧<rt>かんぺき</rt></ruby>じゃなくても<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。',
+          travel: 'スマホをしまって、のんびり<ruby>散歩<rt>さんぽ</rt></ruby>すると<ruby>気持<rt>きも</rt></ruby>ちがリフレッシュします。',
+          tip: '<ruby>迷<rt>まよ</rt></ruby>ったときは、ワクワクするほうを<ruby>選<rt>えら</rt></ruby>びましょう。'
+        }
+      },
+      {
+        num: 31,
+        rankKanji: '小吉',
+        isBad: false,
+        ru: {
+          reading: 'Сёкити — Малая удача',
+          mood: 'Год мягких перемен. Вы наконец поймёте, что некоторые задачи можно делать в два раза проще.',
+          study: 'Слова из аниме, сериалов и мемов запомнятся лучше, чем из скучного списка. Пользуйтесь этим!',
+          travel: 'Ждите приятное сообщение от человека, о котором недавно вспоминали.',
+          tip: 'Добавьте в расписание один «час без дел» в неделю — официально.'
+        },
+        ja: {
+          reading: 'しょうきち（ちっちゃなラッキー）',
+          mood: 'やさしい<ruby>変化<rt>へんか</rt></ruby>の<ruby>年<rt>とし</rt></ruby>です。「もっとラクな<ruby>方法<rt>ほうほう</rt></ruby>があるな」と<ruby>気<rt>き</rt></ruby>づくことが<ruby>増<rt>ふ</rt></ruby>えます。',
+          study: 'アニメやドラマのセリフから<ruby>覚<rt>おぼ</rt></ruby>えた<ruby>言葉<rt>ことば</rt></ruby>が<ruby>役<rt>やく</rt></ruby>に<ruby>立<rt>た</rt></ruby>ちます。<ruby>楽<rt>たの</rt></ruby>しんで<ruby>続<rt>つづ</rt></ruby>けましょう！',
+          travel: 'ふと<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>だ</rt></ruby>した<ruby>人<rt>ひと</rt></ruby>から、うれしいメッセージが<ruby>届<rt>とど</rt></ruby>きそうです。',
+          tip: '<ruby>週<rt>しゅう</rt></ruby>に<ruby>一度<rt>いちど</rt></ruby>は「<ruby>何<rt>なに</rt></ruby>もしない<ruby>時間<rt>じかん</rt></ruby>」を<ruby>大切<rt>たいせつ</rt></ruby>にしてください。'
+        }
+      },
+      {
+        num: 36,
+        rankKanji: '吉',
+        isBad: false,
+        ru: {
+          reading: 'Кити — Удача',
+          mood: 'Хороший, честный и добрый год. То, во что вы вложите душу сейчас, обязательно вернётся с плюсом.',
+          study: 'Отличное время для повторения базы: старые знания соберутся в красивую цельную картину.',
+          travel: 'В поездках держите под рукой запасной пауэрбанк — и приключения будут только приятными.',
+          tip: 'Не забывайте пить воду, особенно когда увлечены любимым делом.'
+        },
+        ja: {
+          reading: 'きち（グッドラック）',
+          mood: '<ruby>優<rt>やさ</rt></ruby>しくていい<ruby>年<rt>とし</rt></ruby>です。<ruby>丁寧<rt>ていねい</rt></ruby>に<ruby>続<rt>つづ</rt></ruby>けたことは、あとからちゃんと<ruby>実<rt>み</rt></ruby>を<ruby>結<rt>むす</rt></ruby>びます。',
+          study: '<ruby>基礎<rt>きそ</rt></ruby>の<ruby>復習<rt>ふくしゅう</rt></ruby>にぴったり。<ruby>前<rt>まえ</rt></ruby>に<ruby>覚<rt>おぼ</rt></ruby>えたことが、<ruby>一<rt>ひと</rt></ruby>つの<ruby>絵<rt>え</rt></ruby>のようにつながります。',
+          travel: 'おでかけの<ruby>日<rt>ひ</rt></ruby>はモバイルバッテリーを<ruby>忘<rt>わす</rt></ruby>れずに！それだけで<ruby>安心<rt>あんしん</rt></ruby>です。',
+          tip: '<ruby>集中<rt>しゅうちゅう</rt></ruby>しているときこそ、お<ruby>水<rt>みず</rt></ruby>をひと<ruby>口<rt>くち</rt></ruby><ruby>飲<rt>の</rt></ruby>みましょう。'
+        }
+      },
+      {
+        num: 42,
+        rankKanji: '末吉',
+        isBad: false,
+        ru: {
+          reading: 'Суэкити — Удача в будущем',
+          mood: 'Начало года может показаться сонным, как понедельник, зато потом всё разгонится — самое вкусное впереди!',
+          study: 'Если кажется, что прогресса нет, это просто «плато». Скоро случится заметный скачок вверх.',
+          travel: 'Запланируйте что-то приятное на осень — это станет яркой точкой года.',
+          tip: 'Терпение + чувство юмора решают 90% любых задач.'
+        },
+        ja: {
+          reading: 'すえきち（あとからラッキー）',
+          mood: '<ruby>最初<rt>さいしょ</rt></ruby>は<ruby>月曜日<rt>げつようび</rt></ruby>のようにゆっくり<ruby>始<rt>はじ</rt></ruby>まりますが、<ruby>後半<rt>こうはん</rt></ruby>からグングン<ruby>良<rt>よ</rt></ruby>くなります！',
+          study: '「なかなか<ruby>上手<rt>じょうず</rt></ruby>くならない…」は<ruby>成長<rt>せいちょう</rt></ruby>のサイン。もうすぐレベルアップの<ruby>時<rt>とき</rt></ruby>です。',
+          travel: '<ruby>秋<rt>あき</rt></ruby>のお<ruby>楽<rt>たの</rt></ruby>しみプランを<ruby>今<rt>いま</rt></ruby>から<ruby>考<rt>かんが</rt></ruby>えるとワクワクします。',
+          tip: 'あせらず、ユーモアを<ruby>忘<rt>わす</rt></ruby>れなければ、<ruby>大体<rt>だいたい</rt></ruby>のことはうまくいきます。'
+        }
+      },
+      {
+        num: 47,
+        rankKanji: '凶',
+        isBad: true,
+        ru: {
+          reading: 'Кё — Небольшая неудача',
+          mood: 'Ой! Похоже, сегодня котик прошёлся по вашим планам и всё немного перепутал. Но по традиции это легко исправить!',
+          study: 'Риск случайно открыть ленту вместо словаря — повышен. Но ничего страшного, главное не ругать себя.',
+          travel: 'Если опоздали на автобус — значит, следующий привезёт к чему-то получше.',
+          tip: 'Срочно привяжите эту бумажку к сосновой ветке внизу и вытяните новую!'
+        },
+        ja: {
+          reading: 'きょう（ちょっぴりアンラッキー）',
+          mood: 'おっと！ちょっとだけ<ruby>運<rt>うん</rt></ruby>がお<ruby>休<rt>やす</rt></ruby>み<ruby>中<rt>ちゅう</rt></ruby>みたいです。でも<ruby>日本<rt>にほん</rt></ruby>の<ruby>習慣<rt>しゅうかん</rt></ruby>なら<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>！',
+          study: '<ruby>辞書<rt>じしょ</rt></ruby>を<ruby>開<rt>ひら</rt></ruby>いたつもりがSNSを<ruby>見<rt>み</rt></ruby>てしまう<ruby>注意報<rt>ちゅういほう</rt></ruby>。<ruby>深呼吸<rt>しんこきゅう</rt></ruby>してリスタート。',
+          travel: 'バスに<ruby>乗<rt>の</rt></ruby>り<ruby>遅<rt>おく</rt></ruby>れても、それは<ruby>次<rt>つぎ</rt></ruby>のラッキーを<ruby>待<rt>ま</rt></ruby>つサインかもしれません。',
+          tip: '<ruby>下<rt>した</rt></ruby>のボタンで<ruby>松<rt>まつ</rt></ruby>の<ruby>枝<rt>えだ</rt></ruby>に<ruby>結<rt>むす</rt></ruby>んで、もう<ruby>一度<rt>いちど</rt></ruby><ruby>引<rt>ひ</rt></ruby>きましょう！'
+        }
+      },
+      {
+        num: 50,
+        rankKanji: '凶',
+        isBad: true,
+        ru: {
+          reading: 'Кё — Небольшая неудача',
+          mood: 'Удача просто пошла за кофе и скоро вернётся. Не воспринимайте эту бумажку всерьёз — оставьте её в храме!',
+          study: 'Временная «амнезия на слова» — это нормально. Мозг просто просит короткий перерыв и конфетку.',
+          travel: 'Держите зонтик поближе, даже если светит солнце.',
+          tip: 'Привязываем «Кё» на ветку и забираем гарантированную удачу!'
+        },
+        ja: {
+          reading: 'きょう（ちょっぴりアンラッキー）',
+          mood: 'ラッキーは<ruby>今<rt>いま</rt></ruby>、コーヒーを<ruby>買<rt>か</rt></ruby>いに<ruby>行<rt>い</rt></ruby>っているだけです。<ruby>心配<rt>しんぱい</rt></ruby>しないで<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>！',
+          study: '<ruby>単語<rt>たんご</rt></ruby>が<ruby>出<rt>で</rt></ruby>てこないのは「ちょっと<ruby>休憩<rt>きゅうけい</rt></ruby>しておやつを<ruby>食<rt>た</rt></ruby>べて」のサインです。',
+          travel: '<ruby>晴<rt>は</rt></ruby>れていても、ちいさな<ruby>傘<rt>かさ</rt></ruby>があると<ruby>安心<rt>あんしん</rt></ruby>です。',
+          tip: '<ruby>枝<rt>えだ</rt></ruby>に<ruby>結<rt>むす</rt></ruby>んで、ハッピーなおみくじに<ruby>変<rt>か</rt></ruby>えましょう！'
+        }
+      }
+    ];
+
+    let currentLang = 'ru';
+    let currentFortune = null;
+    let guaranteedLuck = false;
+
+    const btnLangRu = document.getElementById('btnLangRu');
+    const btnLangJa = document.getElementById('btnLangJa');
+    const uiBadge = document.getElementById('uiBadge');
+    const uiTitle = document.getElementById('uiTitle');
+    const uiSubtitle = document.getElementById('uiSubtitle');
+    const furiganaWrap = document.getElementById('furiganaWrap');
+    const furiganaCheck = document.getElementById('furiganaCheck');
+    const stageScreen = document.getElementById('stageScreen');
+    const resultScreen = document.getElementById('resultScreen');
+    const omikujiBox = document.getElementById('omikujiBox');
+    const fortuneStick = document.getElementById('fortuneStick');
+    const drawBtn = document.getElementById('drawBtn');
+    const fortuneCard = document.getElementById('fortuneCard');
+    const fNumber = document.getElementById('fNumber');
+    const fRank = document.getElementById('fRank');
+    const fReading = document.getElementById('fReading');
+    const fSections = document.getElementById('fSections');
+    const tieBtn = document.getElementById('tieBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const saveBtn = document.getElementById('saveBtn');
+    const retryBtn = document.getElementById('retryBtn');
+    const cardActions = document.getElementById('cardActions');
+    const tiedBanner = document.getElementById('tiedBanner');
+    const tiedTitle = document.getElementById('tiedTitle');
+    const tiedText = document.getElementById('tiedText');
+    const redrawAfterTieBtn = document.getElementById('redrawAfterTieBtn');
+    const toast = document.getElementById('toast');
+
+    function showToast(msgHtml) {
+      toast.innerHTML = msgHtml;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      btnLangRu.classList.toggle('active', lang === 'ru');
+      btnLangJa.classList.toggle('active', lang === 'ja');
+
+      const t = UI[lang];
+      uiBadge.innerHTML = t.badge;
+      uiTitle.innerHTML = t.title;
+      uiSubtitle.innerHTML = t.subtitle;
+      drawBtn.innerHTML = t.drawBtn;
+      copyBtn.innerHTML = t.copyBtn;
+      saveBtn.innerHTML = t.saveBtn;
+      retryBtn.innerHTML = t.retryBtn;
+      tieBtn.innerHTML = t.tieBtn;
+      tiedTitle.innerHTML = t.tiedTitle;
+      tiedText.innerHTML = t.tiedText;
+      redrawAfterTieBtn.innerHTML = t.redrawAfterTieBtn;
+
+      if (lang === 'ja') {
+        furiganaWrap.classList.add('visible');
+        document.body.classList.toggle('hide-furigana', !furiganaCheck.checked);
+      } else {
+        furiganaWrap.classList.remove('visible');
+        document.body.classList.remove('hide-furigana');
+      }
+
+      if (currentFortune) renderFortune(currentFortune);
+    }
+
+    btnLangRu.addEventListener('click', () => setLanguage('ru'));
+    btnLangJa.addEventListener('click', () => setLanguage('ja'));
+
+    furiganaCheck.addEventListener('change', () => {
+      document.body.classList.toggle('hide-furigana', !furiganaCheck.checked);
+    });
+
+    function renderFortune(f) {
+      const t = UI[currentLang];
+      const data = f[currentLang];
+
+      fNumber.innerHTML = currentLang === 'ja'
+        ? `第 ${f.num} <ruby>番<rt>ばん</rt></ruby>`
+        : `№ ${f.num}`;
+
+      fRank.textContent = f.rankKanji;
+      fRank.classList.toggle('is-kyo', f.isBad);
+      fReading.innerHTML = data.reading;
+
+      fSections.innerHTML = `
+        <div class="f-item">
+          <div class="f-label">${t.labels.mood}</div>
+          <div class="f-text">${data.mood}</div>
+        </div>
+        <div class="f-item">
+          <div class="f-label">${t.labels.study}</div>
+          <div class="f-text">${data.study}</div>
+        </div>
+        <div class="f-item">
+          <div class="f-label">${t.labels.travel}</div>
+          <div class="f-text">${data.travel}</div>
+        </div>
+        <div class="f-item">
+          <div class="f-label">${t.labels.tip}</div>
+          <div class="f-text">${data.tip}</div>
+        </div>
+      `;
+
+      if (f.isBad) {
+        tieBtn.classList.remove('hidden');
+        retryBtn.classList.add('hidden');
+      } else {
+        tieBtn.classList.add('hidden');
+        retryBtn.classList.remove('hidden');
+      }
+    }
+
+    function pickFortune() {
+      let pool = FORTUNES;
+      if (guaranteedLuck) {
+        pool = FORTUNES.filter(f => !f.isBad);
+        guaranteedLuck = false;
+      }
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function startDraw() {
+      const t = UI[currentLang];
+      drawBtn.disabled = true;
+      drawBtn.innerHTML = t.drawing;
+
+      stageScreen.classList.remove('hidden');
+      resultScreen.classList.remove('active');
+      tiedBanner.classList.remove('active');
+      fortuneCard.classList.remove('tie-out', 'hidden');
+      cardActions.classList.remove('hidden');
+      fortuneStick.classList.remove('pop');
+
+      const chosen = pickFortune();
+      fortuneStick.textContent = `第${chosen.num}番`;
+
+      omikujiBox.classList.add('shaking');
+
+      setTimeout(() => {
+        omikujiBox.classList.remove('shaking');
+        fortuneStick.classList.add('pop');
+
+        setTimeout(() => {
+          currentFortune = chosen;
+          renderFortune(chosen);
+          stageScreen.classList.add('hidden');
+          resultScreen.classList.add('active');
+          drawBtn.disabled = false;
+          drawBtn.innerHTML = t.drawBtn;
+        }, 700);
+      }, 1500);
+    }
+
+    tieBtn.addEventListener('click', () => {
+      guaranteedLuck = true;
+      cardActions.classList.add('hidden');
+      fortuneCard.classList.add('tie-out');
+
+      setTimeout(() => {
+        fortuneCard.classList.add('hidden');
+        tiedBanner.classList.add('active');
+      }, 720);
+    });
+
+    redrawAfterTieBtn.addEventListener('click', startDraw);
+    drawBtn.addEventListener('click', startDraw);
+    omikujiBox.addEventListener('click', () => {
+      if (!drawBtn.disabled) startDraw();
+    });
+
+    retryBtn.addEventListener('click', () => {
+      resultScreen.classList.remove('active');
+      stageScreen.classList.remove('hidden');
+      fortuneStick.classList.remove('pop');
+    });
+
+    function stripHtml(html) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = html;
+      tmp.querySelectorAll('rt').forEach(rt => rt.remove());
+      return tmp.textContent || tmp.innerText || '';
+    }
+
+    copyBtn.addEventListener('click', async () => {
+      if (!currentFortune) return;
+      const d = currentFortune[currentLang];
+      const text = currentLang === 'ru'
+        ? `Моё омикудзи на 2027: ${currentFortune.rankKanji} (${d.reading})\n«${d.mood}»\n\nПотянуть своё: ${CHANNEL_HANDLE}`
+        : `私の2027年おみくじ：${currentFortune.rankKanji}（${stripHtml(d.reading)}）\n「${stripHtml(d.mood)}」\n${CHANNEL_HANDLE}`;
+
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(UI[currentLang].copiedToast);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(UI[currentLang].copiedToast);
+      }
+    });
+
+    saveBtn.addEventListener('click', async () => {
+      if (!currentFortune) return;
+      try {
+        const canvas = await html2canvas(fortuneCard, {
+          scale: 2,
+          backgroundColor: '#f3eadc'
+        });
+        const link = document.createElement('a');
+        link.download = `omikuji-2027-${currentFortune.num}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast(UI[currentLang].savedToast);
+      } catch {
+        showToast('Не удалось сохранить PNG');
+      }
+    });
+
+    setLanguage('ru');
+  </script>
+</body>
+</html>
