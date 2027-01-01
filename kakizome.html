@@ -421,29 +421,31 @@
     .calligraphy-text {
       color: #1c1917;
       text-align: center;
-      padding: 14px 28px;
-      line-height: 1.22;
-      transition: all 0.2s ease;
-      max-width: 88%;
-      max-height: 82%;
-      word-break: break-word;
+      line-height: 1.1;
       z-index: 2;
       font-family: 'Yuji Syuku', 'Marck Script', cursive;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      user-select: none;
+      max-width: 94%;
+      max-height: 96%;
     }
 
     .calligraphy-text.dir-vertical {
-      writing-mode: vertical-rl;
-      text-orientation: upright;
-      letter-spacing: 0.08em;
-      padding: 10px 14px;
-      max-height: 92%;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      gap: 2px;
+      line-height: 1;
+      padding: 6px 10px;
     }
 
-   .calligraphy-text.dir-horizontal {
-      writing-mode: horizontal-tb;
-      letter-spacing: 0.04em;
+    .calligraphy-text.dir-horizontal {
+      flex-direction: row;
+      flex-wrap: nowrap;
+      gap: 4px;
       padding: 14px 10px;
-      max-width: 96%;
     }
 
     #drawCanvas {
@@ -1039,23 +1041,32 @@
     }
 
     function updateCalligraphyDisplay() {
-      calligraphyText.textContent = currentWord || ' ';
+      const text = currentWord || ' ';
+      const len = text.length;
       calligraphyText.className = `calligraphy-text ${currentDir}`;
-      const len = currentWord.length;
-      calligraphyText.style.whiteSpace = len <= 4 ? 'nowrap' : 'normal';
+
+      if (len <= 4) {
+        calligraphyText.innerHTML = Array.from(text)
+          .map(ch => `<span>${ch}</span>`)
+          .join('');
+        calligraphyText.style.flexWrap = 'nowrap';
+      } else {
+        calligraphyText.textContent = text;
+        calligraphyText.style.flexWrap = 'wrap';
+      }
 
       if (currentDir === 'dir-vertical') {
         calligraphyText.style.fontSize =
-          len === 1 ? 'clamp(64px, 22vw, 92px)' :
-          len === 2 ? 'clamp(52px, 18vw, 76px)' :
-          len <= 4 ? 'clamp(34px, 11.5vw, 52px)' :
-          'clamp(24px, 8vw, 36px)';
+          len === 1 ? 'clamp(60px, 20vw, 90px)' :
+          len === 2 ? 'clamp(44px, 15vw, 68px)' :
+          len <= 4 ? 'clamp(28px, 9.5vw, 44px)' :
+          'clamp(20px, 6.5vw, 30px)';
       } else {
         calligraphyText.style.fontSize =
           len === 1 ? 'clamp(64px, 22vw, 90px)' :
-          len === 2 ? 'clamp(46px, 16vw, 68px)' :
-          len <= 4 ? 'clamp(24px, 9.5vw, 36px)' :
-          'clamp(18px, 6.5vw, 24px)';
+          len === 2 ? 'clamp(44px, 15vw, 66px)' :
+          len <= 4 ? 'clamp(24px, 8.8vw, 36px)' :
+          'clamp(18px, 6vw, 24px)';
       }
     }
 
