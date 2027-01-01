@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Новогодняя каллиграфия 2027 | 書き初め</title>
+
+  <meta property="og:title" content="Новогодняя каллиграфия 2027 — твоё первое слово года" />
+  <meta property="og:description" content="Интерактивная японская новогодняя каллиграфия на свитке какэдзику: выбери слово на 2027 год или напиши его кистью." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Marck+Script&family=Noto+Sans+JP:wght@400;500;600;700&family=Yuji+Syuku&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+  <style>
+    :root {
+      --bg-room: #e7e2d8;
+      --panel: #f8f5ef;
+      --ink: #24211e;
+      --ink-muted: #686259;
+      --sumi: #22201d;
+      --sumi-soft: #3a3631;
+      --silk: #787e70;
+      --silk-dark: #5f6558;
+      --gold: #c2a66b;
+      --vermilion: #b93326;
+      --border: #cfc8ba;
+      --wood: #4f3a29;
+      --wood-dark: #2c2017;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-room);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(255, 253, 248, 0.7), transparent 70%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(120, 114, 102, 0.03) 0px,
+          rgba(120, 114, 102, 0.03) 2px,
+          transparent 2px,
+          transparent 10px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          rgba(120, 114, 102, 0.025) 0px,
+          rgba(120, 114, 102, 0.025) 1px,
+          transparent 1px,
+          transparent 6px
+        );
+      color: var(--ink);
+      font-family: 'Noto Sans JP', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 14px 42px;
+    }
+
+    .top-bar {
+      width: 100%;
+      max-width: 450px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(248, 245, 239, 0.9);
+      border-radius: 999px;
+      padding: 3px;
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--sumi);
+      color: #fff;
+    }
+
+    .furigana-toggle {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      background: rgba(248, 245, 239, 0.9);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .furigana-toggle.visible {
+      display: inline-flex;
+    }
+
+    .furigana-toggle input {
+      accent-color: var(--sumi);
+    }
+
+    ruby rt {
+      font-size: 0.62em;
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+
+    .btn-primary ruby rt,
+    .mode-tab.active ruby rt,
+    .cat-btn.active ruby rt,
+    .toast ruby rt {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    body.hide-furigana ruby rt {
+      display: none;
+    }
+
+    .app-card {
+      width: 100%;
+      max-width: 450px;
+      background: var(--panel);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 36px rgba(45, 42, 36, 0.1);
+      padding: 20px 16px 24px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      font-family: 'Yuji Syuku', serif;
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      color: var(--silk-dark);
+      margin-bottom: 2px;
+    }
+
+    .header h1 {
+      font-family: 'Cormorant Garamond', 'Yuji Syuku', serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--sumi);
+      line-height: 1.15;
+      margin-bottom: 5px;
+    }
+
+    .header p {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #e9e4da;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-tab.active {
+      background: var(--sumi);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(34, 32, 29, 0.22);
+    }
+
+    /* ============ СВИТОК КАКЭДЗИКУ ============ */
+    .scroll-export {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto 8px;
+      padding: 6px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .scroll-hanger {
+      position: relative;
+      width: 170px;
+      height: 36px;
+      margin-bottom: -2px;
+      z-index: 2;
+    }
+
+    .scroll-nail {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #8a7e6e, #332c25);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      z-index: 3;
+    }
+
+    .scroll-top-rod {
+      width: 92%;
+      height: 9px;
+      background: linear-gradient(180deg, #6d533d, var(--wood), var(--wood-dark));
+      border-radius: 3px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
+      z-index: 2;
+    }
+
+    .scroll-silk {
+      width: 90%;
+      background-color: var(--silk);
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.04) 0px,
+          rgba(255, 255, 255, 0.04) 2px,
+          transparent 2px,
+          transparent 8px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(0, 0, 0, 0.05) 0px,
+          rgba(0, 0, 0, 0.05) 2px,
+          transparent 2px,
+          transparent 8px
+        ),
+        linear-gradient(180deg, #83897b, #6f7567);
+      padding: 22px 18px 24px;
+      box-shadow: 0 10px 24px rgba(34, 32, 29, 0.2);
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .scroll-silk::before,
+    .scroll-silk::after {
+      content: '';
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      height: 5px;
+      background: linear-gradient(90deg, #b5975a, #d8be82, #b5975a);
+      opacity: 0.9;
+    }
+
+    .scroll-silk::before { top: 12px; }
+    .scroll-silk::after { bottom: 14px; }
+
+    .scroll-paper {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1.5px solid var(--gold);
+      box-shadow: inset 0 0 12px rgba(45, 40, 32, 0.08);
+      user-select: none;
+    }
+
+    .paper-washi {
+      background-color: #faf6ed;
+      background-image:
+        radial-gradient(rgba(140, 120, 90, 0.08) 1px, transparent 0),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(232, 224, 206, 0.25));
+      background-size: 13px 13px, 100% 100%;
+    }
+
+    .paper-sakura {
+      background-color: #f8ebe8;
+      background-image:
+        radial-gradient(circle at 20% 18%, rgba(210, 148, 142, 0.2), transparent 50%),
+        radial-gradient(circle at 82% 80%, rgba(196, 166, 107, 0.14), transparent 48%),
+        linear-gradient(160deg, #fbf1ef, #f2e1dd);
+    }
+
+    .paper-kinpu {
+      background-color: #f6eedb;
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(194, 152, 60, 0.5) 0 2px, transparent 3px),
+        radial-gradient(circle at 78% 16%, rgba(194, 152, 60, 0.38) 0 3px, transparent 4px),
+        radial-gradient(circle at 84% 72%, rgba(194, 152, 60, 0.45) 0 2.2px, transparent 3.2px),
+        radial-gradient(circle at 24% 78%, rgba(194, 152, 60, 0.38) 0 2.8px, transparent 3.8px),
+        radial-gradient(circle at 52% 44%, rgba(194, 152, 60, 0.26) 0 1.8px, transparent 2.8px),
+        radial-gradient(circle at 64% 86%, rgba(194, 152, 60, 0.42) 0 2px, transparent 3px),
+        linear-gradient(160deg, #fbf6ea, #ede1c6);
+    }
+
+    .scroll-bottom-rod {
+      width: 100%;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      margin-top: -2px;
+      filter: drop-shadow(0 5px 7px rgba(0, 0, 0, 0.26));
+      z-index: 2;
+    }
+
+    .rod-cap {
+      width: 18px;
+      height: 16px;
+      background: linear-gradient(180deg, #423428, var(--wood-dark), #140f0b);
+      border-radius: 3px;
+    }
+
+    .rod-cap.left {
+      border-radius: 5px 2px 2px 5px;
+      border-right: 1px solid rgba(194, 166, 107, 0.4);
+    }
+
+    .rod-cap.right {
+      border-radius: 2px 5px 5px 2px;
+      border-left: 1px solid rgba(194, 166, 107, 0.4);
+    }
+
+    .rod-center {
+      flex: 1;
+      height: 14px;
+      background: linear-gradient(180deg, #876c53, var(--wood), var(--wood-dark));
+    }
+
+    .bunchin-bar {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 68%;
+      height: 6px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #625f5b, #2c2a27, #161513);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .guide-grid {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .guide-grid::before,
+    .guide-grid::after {
+      content: '';
+      position: absolute;
+      border-color: rgba(120, 110, 96, 0.22);
+      border-style: dashed;
+    }
+
+    .guide-grid::before {
+      top: 50%; left: 8%; right: 8%; border-width: 1px 0 0 0;
+    }
+
+    .guide-grid::after {
+      left: 50%; top: 8%; bottom: 8%; border-width: 0 0 0 1px;
+    }
+
+    .year-mark {
+      position: absolute;
+      top: 16px;
+      right: 14px;
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      font-family: 'Yuji Syuku', 'Marck Script', serif;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      color: #463f38;
+      pointer-events: none;
+      z-index: 4;
+      line-height: 1.3;
+    }
+
+    .calligraphy-text {
+      color: #1c1917;
+      text-align: center;
+      padding: 14px 28px;
+      line-height: 1.22;
+      transition: all 0.2s ease;
+      max-width: 88%;
+      max-height: 82%;
+      word-break: break-word;
+      z-index: 2;
+      font-family: 'Yuji Syuku', 'Marck Script', cursive;
+    }
+
+    .calligraphy-text.dir-vertical {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      letter-spacing: 0.12em;
+    }
+
+    .calligraphy-text.dir-horizontal {
+      writing-mode: horizontal-tb;
+      letter-spacing: 0.06em;
+    }
+
+    #drawCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+      z-index: 3;
+    }
+
+    .canvas-hint {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 12.5px;
+      color: rgba(104, 98, 89, 0.48);
+      pointer-events: none;
+      text-align: center;
+      z-index: 2;
+      width: 78%;
+    }
+
+    .author-col {
+      position: absolute;
+      bottom: 18px;
+      left: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .author-name {
+      writing-mode: vertical-rl;
+      font-family: 'Yuji Syuku', 'Marck Script', cursive;
+      font-size: 13.5px;
+      letter-spacing: 0.1em;
+      color: #2c2723;
+      line-height: 1.15;
+    }
+
+    .hanko-stamp {
+      width: 30px;
+      height: 30px;
+      border: 1.6px solid var(--vermilion);
+      border-radius: 3px;
+      background: rgba(185, 51, 38, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(-3deg);
+      transition: transform 0.2s ease;
+    }
+
+    .hanko-stamp.stamped {
+      transform: rotate(-3deg) scale(1.25);
+    }
+
+    .card-brand {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      font-size: 9px;
+      font-weight: 600;
+      color: #847b6e;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .ink-still-life {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin: 2px 0 14px;
+      opacity: 0.92;
+    }
+
+    .control-group {
+      margin-bottom: 13px;
+    }
+
+    .control-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .cats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+
+    .cat-btn {
+      border: 1px solid var(--border);
+      background: #f1ede5;
+      color: var(--ink);
+      padding: 8px 8px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cat-btn.active {
+      background: var(--sumi);
+      border-color: var(--sumi);
+      color: #fff;
+    }
+
+    .words-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .word-btn {
+      border: 1px solid var(--border);
+      background: #fffdf9;
+      border-radius: 9px;
+      padding: 8px 6px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 60px;
+    }
+
+    .word-btn.active {
+      border-color: var(--sumi);
+      background: rgba(34, 32, 29, 0.05);
+      box-shadow: inset 0 0 0 1px var(--sumi);
+    }
+
+    .word-jp {
+      font-family: 'Yuji Syuku', serif;
+      font-size: 19px;
+      color: var(--ink);
+      display: block;
+      margin-bottom: 2px;
+      line-height: 1.2;
+    }
+
+    .word-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+      display: block;
+      line-height: 1.25;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .text-input {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: #fffdf9;
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--ink);
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--sumi);
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: #f1ede5;
+      color: var(--ink);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip-btn.active {
+      border-color: var(--sumi);
+      background: #e2ddd2;
+      color: var(--sumi);
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.18);
+      display: inline-block;
+    }
+
+    .grid-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .grid-toggle input {
+      accent-color: var(--sumi);
+      width: 15px;
+      height: 15px;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 18px;
+      font-size: 14.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--sumi-soft), var(--sumi));
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(34, 32, 29, 0.2);
+    }
+
+    .btn-secondary {
+      background: #f1ede5;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      font-size: 12.5px;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-family: 'Cormorant Garamond', 'Yuji Syuku', serif;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--sumi);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="lang-switch">
+      <button type="button" class="lang-btn active" id="btnLangRu">RU</button>
+      <button type="button" class="lang-btn" id="btnLangJa">日本語</button>
+    </div>
+    <label class="furigana-toggle" id="furiganaWrap">
+      <input type="checkbox" id="furiganaCheck" checked />
+      <span>ふりがな</span>
+    </label>
+  </div>
+
+  <div class="app-card">
+    <div class="header">
+      <div class="badge" id="uiBadge">書き初め • 2027</div>
+      <h1 id="uiTitle">Новогодняя каллиграфия 2027</h1>
+      <p id="uiSubtitle">Выберите слово-настроение на новый год или напишите его кистью — как на японском какидзомэ.</p>
+    </div>
+
+    <div class="mode-tabs">
+      <button type="button" class="mode-tab active" id="tabCard">Свиток</button>
+      <button type="button" class="mode-tab" id="tabBrush">Кисть (холст)</button>
+    </div>
+
+    <!-- Свиток какэдзику (Область сохранения PNG) -->
+    <div class="scroll-export" id="scrollExport">
+      <div class="scroll-hanger">
+        <div class="scroll-nail"></div>
+        <svg viewBox="0 0 170 36" width="170" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 35L85 4L152 35" stroke="#5b5346" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M18 35L85 4L152 35" stroke="#857a68" stroke-width="0.6" stroke-dasharray="2 3"/>
+        </svg>
+      </div>
+
+      <div class="scroll-top-rod"></div>
+
+      <div class="scroll-silk">
+        <div class="scroll-paper paper-washi" id="scrollPaper">
+          <div class="bunchin-bar hidden" id="bunchinBar"></div>
+          <div class="guide-grid hidden" id="guideGrid"></div>
+
+          <div class="year-mark" id="yearMark">二〇二七年 正月</div>
+
+          <div class="calligraphy-text dir-vertical" id="calligraphyText" style="font-size: 92px;">夢</div>
+
+          <div class="canvas-hint hidden" id="canvasHint">Пишите здесь пальцем или мышкой</div>
+          <canvas id="drawCanvas" class="hidden"></canvas>
+
+          <div class="author-col">
+            <div class="author-name hidden" id="authorNameDisplay"></div>
+            <div class="hanko-stamp" id="hankoStamp" title="2027 — Год Овцы">
+              <svg viewBox="0 0 28 28" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <text x="14" y="21" font-family="Yuji Syuku, serif" font-size="20" fill="#fffaf0" text-anchor="middle">羊</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="card-brand">@japanese_seriously</div>
+        </div>
+      </div>
+
+      <div class="scroll-bottom-rod">
+        <div class="rod-cap left"></div>
+        <div class="rod-center"></div>
+        <div class="rod-cap right"></div>
+      </div>
+    </div>
+
+    <!-- Натюрморт: тушечница (судзури) и кисть (фудэ) -->
+    <div class="ink-still-life" aria-hidden="true">
+      <svg width="240" height="46" viewBox="0 0 240 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="14" y="8" width="66" height="32" rx="6" fill="#2c2b29" stroke="#191817" stroke-width="1.5"/>
+        <rect x="20" y="13" width="54" height="22" rx="3" fill="#3a3835"/>
+        <ellipse cx="36" cy="24" rx="13" ry="8" fill="#121211"/>
+        <path d="M29 21C32 18.5 38 18.5 41 20.5" stroke="#57544f" stroke-width="1.2" stroke-linecap="round"/>
+        <rect x="132" y="25" width="16" height="8" rx="4" fill="#6b523d"/>
+        <line x1="94" y1="24" x2="218" y2="21" stroke="#c3a476" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="94" y1="24" x2="108" y2="23.5" stroke="#3c342e" stroke-width="6" stroke-linecap="round"/>
+        <path d="M94 21C85 21.5 78 24 72 25C79 26.5 86 27.5 94 27Z" fill="#171615"/>
+      </svg>
+    </div>
+
+    <!-- Цвет бумаги внутри свитка -->
+    <div class="control-group">
+      <span class="control-label" id="lblBg">Цвет бумаги</span>
+      <div class="chip-row" id="bgRow">
+        <button type="button" class="chip-btn active" data-bg="paper-washi">
+          <span class="swatch" style="background:#faf6ed;"></span>
+          <span id="bgWashi">Васи</span>
+        </button>
+        <button type="button" class="chip-btn" data-bg="paper-sakura">
+          <span class="swatch" style="background:#f4dcd7;"></span>
+          <span id="bgSakura">Сакура</span>
+        </button>
+        <button type="button" class="chip-btn" data-bg="paper-kinpu">
+          <span class="swatch" style="background:#efe0bc;"></span>
+          <span id="bgKinpu">С золотом</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Панель настроек для режима Свиток -->
+    <div id="cardControls">
+      <div class="control-group">
+        <span class="control-label" id="lblWords">Выберите слово</span>
+        <div class="cats-grid" id="catsGrid"></div>
+        <div class="words-grid" id="wordsGrid"></div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label" id="lblCustom">Или введите своё слово</span>
+        <input type="text" class="text-input" id="customWordInput" placeholder="Например: 夢" maxlength="16" />
+      </div>
+
+      <div class="control-group">
+        <span class="control-label" id="lblDir">Направление</span>
+        <div class="chip-row">
+          <button type="button" class="chip-btn active" data-dir="dir-vertical" id="btnDirVert">Вертикально</button>
+          <button type="button" class="chip-btn" data-dir="dir-horizontal" id="btnDirHoriz">Горизонтально</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Панель настроек для режима Кисть -->
+    <div id="brushControls" class="hidden">
+      <div class="control-group">
+        <span class="control-label" id="lblBrushSize">Толщина кисти</span>
+        <div class="chip-row">
+          <button type="button" class="chip-btn" data-size="5" id="btnSizeThin">Тонкая</button>
+          <button type="button" class="chip-btn active" data-size="10" id="btnSizeMed">Средняя</button>
+          <button type="button" class="chip-btn" data-size="16" id="btnSizeThick">Широкая</button>
+        </div>
+      </div>
+
+      <label class="grid-toggle">
+        <input type="checkbox" id="gridCheck" />
+        <span id="lblGrid">Сетка для ровного письма (не сохраняется)</span>
+      </label>
+
+      <div class="row-2 control-group">
+        <button type="button" class="btn btn-secondary" id="undoBtn">Отменить штрих</button>
+        <button type="button" class="btn btn-secondary" id="clearBtn">Очистить лист</button>
+      </div>
+    </div>
+
+    <!-- Подпись автора -->
+    <div class="control-group">
+      <span class="control-label" id="lblAuthor">Подпись автора</span>
+      <input type="text" class="text-input" id="authorInput" placeholder="Ваше имя (например: イリナ)" maxlength="10" />
+    </div>
+
+    <button type="button" class="btn btn-primary" id="saveBtn">Сохранить PNG</button>
+  </div>
+
+  <div class="footer-note" id="uiFooter">明けましておめでとうございます • С Новым 2027 годом</div>
+  <div class="toast" id="toast">Сохранено!</div>
+
+  <script>
+    const UI = {
+      ru: {
+        badge: '書き初め • 2027',
+        title: 'Новогодняя каллиграфия 2027',
+        subtitle: 'Выберите слово-настроение на новый год или напишите его кистью — как на японском какидзомэ.',
+        tabCard: 'Свиток',
+        tabBrush: 'Кисть (холст)',
+        canvasHint: 'Пишите здесь пальцем или мышкой',
+        lblBg: 'Цвет бумаги',
+        bgWashi: 'Васи',
+        bgSakura: 'Сакура',
+        bgKinpu: 'С золотом',
+        lblWords: 'Выберите слово',
+        lblCustom: 'Или введите своё слово',
+        customPh: 'Например: 夢',
+        lblDir: 'Направление',
+        btnDirVert: 'Вертикально',
+        btnDirHoriz: 'Горизонтально',
+        lblBrushSize: 'Толщина кисти',
+        btnSizeThin: 'Тонкая',
+        btnSizeMed: 'Средняя',
+        btnSizeThick: 'Широкая',
+        lblGrid: 'Сетка для ровного письма (не сохраняется)',
+        undoBtn: 'Отменить штрих',
+        clearBtn: 'Очистить лист',
+        lblAuthor: 'Подпись автора',
+        authorPh: 'Ваше имя (например: イリナ)',
+        saveBtn: 'Сохранить PNG',
+        savedToast: 'Свиток сохранён!',
+        footer: '明けましておめでとうございます • С Новым 2027 годом'
+      },
+      ja: {
+        badge: '<ruby>書<rt>か</rt></ruby>き<ruby>初<rt>ぞ</rt></ruby>め • 2027',
+        title: '<ruby>書<rt>か</rt></ruby>き<ruby>初<rt>ぞ</rt></ruby>め 2027',
+        subtitle: '<ruby>今年<rt>ことし</rt></ruby>の<ruby>目標<rt>もくひょう</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぶか、<ruby>指<rt>ゆび</rt></ruby>やマウスで<ruby>掛<rt>か</rt></ruby>け<ruby>軸<rt>じく</rt></ruby>に<ruby>書<rt>か</rt></ruby>いてみましょう。',
+        tabCard: '<ruby>掛<rt>か</rt></ruby>け<ruby>軸<rt>じく</rt></ruby>',
+        tabBrush: '<ruby>筆<rt>ふで</rt></ruby>で<ruby>書<rt>か</rt></ruby>く',
+        canvasHint: 'ここに<ruby>指<rt>ゆび</rt></ruby>やマウスで<ruby>書<rt>か</rt></ruby>けます',
+        lblBg: '<ruby>紙<rt>かみ</rt></ruby>の<ruby>色<rt>いろ</rt></ruby>',
+        bgWashi: '<ruby>和紙<rt>わし</rt></ruby>',
+        bgSakura: '<ruby>桜<rt>さくら</rt></ruby>',
+        bgKinpu: '<ruby>金箔<rt>きんぱく</rt></ruby>',
+        lblWords: '<ruby>言葉<rt>ことば</rt></ruby>を<ruby>選<rt>えら</rt></ruby>ぶ',
+        lblCustom: '<ruby>自分<rt>じぶん</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby>を<ruby>入力<rt>にゅうりょく</rt></ruby>',
+        customPh: '例：夢',
+        lblDir: '<ruby>向<rt>む</rt></ruby>き',
+        btnDirVert: '<ruby>縦書<rt>たてが</rt></ruby>き',
+        btnDirHoriz: '<ruby>横書<rt>よこが</rt></ruby>き',
+        lblBrushSize: '<ruby>筆<rt>ふで</rt></ruby>の<ruby>太<rt>ふと</rt></ruby>さ',
+        btnSizeThin: '<ruby>細<rt>ほそ</rt></ruby>い',
+        btnSizeMed: '<ruby>普通<rt>ふつう</rt></ruby>',
+        btnSizeThick: '<ruby>太<rt>ふと</rt></ruby>い',
+        lblGrid: '<ruby>下敷<rt>したじ</rt></ruby>きの<ruby>線<rt>せん</rt></ruby>（<ruby>保存<rt>ほぞん</rt></ruby>されません）',
+        undoBtn: '<ruby>一画戻<rt>いっかくもど</rt></ruby>る',
+        clearBtn: 'けす',
+        lblAuthor: '<ruby>名前<rt>なまえ</rt></ruby>',
+        authorPh: 'お名前（例：イリナ）',
+        saveBtn: '<ruby>画像<rt>がぞう</rt></ruby>を<ruby>保存<rt>ほぞん</rt></ruby>',
+        savedToast: '<ruby>画像<rt>がぞう</rt></ruby>を<ruby>保存<rt>ほぞん</rt></ruby>しました！',
+        footer: '<ruby>明<rt>あ</rt></ruby>けましておめでとうございます'
+      }
+    };
+
+    const CATEGORIES = [
+      {
+        id: 'simple',
+        ru: 'Простые слова',
+        ja: 'ことば',
+        words: [
+          { jp: '夢', kana: 'ゆめ', ru: 'Мечта' },
+          { jp: '光', kana: 'ひかり', ru: 'Свет' },
+          { jp: '福', kana: 'ふく', ru: 'Удача' },
+          { jp: '和', kana: 'わ', ru: 'Гармония' },
+          { jp: '希望', kana: 'きぼう', ru: 'Надежда' },
+          { jp: '笑顔', kana: 'えがお', ru: 'Улыбка' },
+          { jp: '挑戦', kana: 'ちょうせん', ru: 'Вызов' },
+          { jp: '感謝', kana: 'かんしゃ', ru: 'Благодарность' }
+        ]
+      },
+      {
+        id: 'classic',
+        ru: 'Классические фразы',
+        ja: '<ruby>四字熟語<rt>よじじゅくご</rt></ruby>',
+        words: [
+          { jp: '一期一会', kana: 'いちごいちえ', ru: 'Цени момент' },
+          { jp: '有言実行', kana: 'ゆうげんじっこう', ru: 'Сказал — сделай' },
+          { jp: '初志貫徹', kana: 'しょしかんてつ', ru: 'Верность цели' },
+          { jp: '日進月歩', kana: 'にっしんげっぽ', ru: 'Шаг за шагом иду вперёд' },
+          { jp: '不言実行', kana: 'ふげんじっこう', ru: 'Больше дела, меньше слов' },
+          { jp: '心機一転', kana: 'しんきいってん', ru: 'С чистого листа' },
+          { jp: '一念発起', kana: 'いちねんほっき', ru: 'Решимость' },
+          { jp: '笑顔満開', kana: 'えがおまんかい', ru: 'Море улыбок' }
+        ]
+      }
+    ];
+
+    let currentLang = 'ru';
+    let currentMode = 'card';
+    let currentCat = 'simple';
+    let currentWord = '夢';
+    let currentDir = 'dir-vertical';
+    let brushSize = 10;
+
+    const scrollExport = document.getElementById('scrollExport');
+    const scrollPaper = document.getElementById('scrollPaper');
+    const bunchinBar = document.getElementById('bunchinBar');
+    const guideGrid = document.getElementById('guideGrid');
+    const gridCheck = document.getElementById('gridCheck');
+    const calligraphyText = document.getElementById('calligraphyText');
+    const canvas = document.getElementById('drawCanvas');
+    const canvasHint = document.getElementById('canvasHint');
+    const ctx = canvas.getContext('2d');
+    const catsGrid = document.getElementById('catsGrid');
+    const wordsGrid = document.getElementById('wordsGrid');
+    const customWordInput = document.getElementById('customWordInput');
+    const authorInput = document.getElementById('authorInput');
+    const authorNameDisplay = document.getElementById('authorNameDisplay');
+    const hankoStamp = document.getElementById('hankoStamp');
+    const toast = document.getElementById('toast');
+
+    let historyStack = [];
+    let drawing = false;
+    let lastX = 0, lastY = 0, lastTime = 0, lastWidth = brushSize;
+
+    function showToast(html) {
+      toast.innerHTML = html;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function updateCalligraphyDisplay() {
+      calligraphyText.textContent = currentWord || ' ';
+      calligraphyText.className = `calligraphy-text ${currentDir}`;
+      const len = currentWord.length;
+      if (currentDir === 'dir-vertical') {
+        calligraphyText.style.fontSize = len === 1 ? '92px' : len === 2 ? '76px' : len <= 4 ? '52px' : '36px';
+      } else {
+        calligraphyText.style.fontSize = len === 1 ? '90px' : len === 2 ? '68px' : len <= 4 ? '44px' : '30px';
+      }
+    }
+
+    function renderCategories() {
+      catsGrid.innerHTML = CATEGORIES.map(cat => `
+        <button type="button" class="cat-btn ${cat.id === currentCat ? 'active' : ''}" data-cat="${cat.id}">
+          ${cat[currentLang]}
+        </button>
+      `).join('');
+
+      catsGrid.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentCat = btn.dataset.cat;
+          renderCategories();
+          renderWords();
+        });
+      });
+    }
+
+    function renderWords() {
+      const cat = CATEGORIES.find(c => c.id === currentCat);
+      wordsGrid.innerHTML = cat.words.map(w => `
+        <button type="button" class="word-btn ${w.jp === currentWord ? 'active' : ''}" data-word="${w.jp}">
+          <span class="word-jp">${w.jp}</span>
+          <span class="word-sub">${currentLang === 'ru' ? w.ru : w.kana}</span>
+        </button>
+      `).join('');
+
+      wordsGrid.querySelectorAll('.word-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentWord = btn.dataset.word;
+          customWordInput.value = '';
+          updateCalligraphyDisplay();
+          renderWords();
+        });
+      });
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.getElementById('btnLangRu').classList.toggle('active', lang === 'ru');
+      document.getElementById('btnLangJa').classList.toggle('active', lang === 'ja');
+
+      const t = UI[lang];
+      document.getElementById('uiBadge').innerHTML = t.badge;
+      document.getElementById('uiTitle').innerHTML = t.title;
+      document.getElementById('uiSubtitle').innerHTML = t.subtitle;
+      document.getElementById('tabCard').innerHTML = t.tabCard;
+      document.getElementById('tabBrush').innerHTML = t.tabBrush;
+      canvasHint.innerHTML = t.canvasHint;
+      document.getElementById('lblBg').innerHTML = t.lblBg;
+      document.getElementById('bgWashi').innerHTML = t.bgWashi;
+      document.getElementById('bgSakura').innerHTML = t.bgSakura;
+      document.getElementById('bgKinpu').innerHTML = t.bgKinpu;
+      document.getElementById('lblWords').innerHTML = t.lblWords;
+      document.getElementById('lblCustom').innerHTML = t.lblCustom;
+      customWordInput.placeholder = t.customPh;
+      document.getElementById('lblDir').innerHTML = t.lblDir;
+      document.getElementById('btnDirVert').innerHTML = t.btnDirVert;
+      document.getElementById('btnDirHoriz').innerHTML = t.btnDirHoriz;
+      document.getElementById('lblBrushSize').innerHTML = t.lblBrushSize;
+      document.getElementById('btnSizeThin').innerHTML = t.btnSizeThin;
+      document.getElementById('btnSizeMed').innerHTML = t.btnSizeMed;
+      document.getElementById('btnSizeThick').innerHTML = t.btnSizeThick;
+      document.getElementById('lblGrid').innerHTML = t.lblGrid;
+      document.getElementById('undoBtn').innerHTML = t.undoBtn;
+      document.getElementById('clearBtn').innerHTML = t.clearBtn;
+      document.getElementById('lblAuthor').innerHTML = t.lblAuthor;
+      authorInput.placeholder = t.authorPh;
+      document.getElementById('saveBtn').innerHTML = t.saveBtn;
+      document.getElementById('uiFooter').innerHTML = t.footer;
+
+      const fWrap = document.getElementById('furiganaWrap');
+      const fCheck = document.getElementById('furiganaCheck');
+      if (lang === 'ja') {
+        fWrap.classList.add('visible');
+        document.body.classList.toggle('hide-furigana', !fCheck.checked);
+      } else {
+        fWrap.classList.remove('visible');
+        document.body.classList.remove('hide-furigana');
+      }
+
+      renderCategories();
+      renderWords();
+    }
+
+    function resizeCanvasIfNeeded() {
+      const rect = scrollPaper.getBoundingClientRect();
+      if (canvas.width === 0 || Math.abs(canvas.width - Math.round(rect.width * 2)) > 4) {
+        const snapshot = canvas.width > 0 ? canvas.toDataURL() : null;
+        canvas.width = Math.round(rect.width * 2);
+        canvas.height = Math.round(rect.height * 2);
+        ctx.scale(2, 2);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        if (snapshot) {
+          const img = new Image();
+          img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+          img.src = snapshot;
+        }
+      }
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.getElementById('tabCard').classList.toggle('active', mode === 'card');
+      document.getElementById('tabBrush').classList.toggle('active', mode === 'brush');
+
+      if (mode === 'card') {
+        calligraphyText.classList.remove('hidden');
+        document.getElementById('cardControls').classList.remove('hidden');
+        canvas.classList.add('hidden');
+        canvasHint.classList.add('hidden');
+        bunchinBar.classList.add('hidden');
+        guideGrid.classList.add('hidden');
+        document.getElementById('brushControls').classList.add('hidden');
+      } else {
+        calligraphyText.classList.add('hidden');
+        document.getElementById('cardControls').classList.add('hidden');
+        canvas.classList.remove('hidden');
+        bunchinBar.classList.remove('hidden');
+        guideGrid.classList.toggle('hidden', !gridCheck.checked);
+        if (historyStack.length === 0) canvasHint.classList.remove('hidden');
+        document.getElementById('brushControls').classList.remove('hidden');
+        resizeCanvasIfNeeded();
+      }
+    }
+
+    document.getElementById('tabCard').addEventListener('click', () => setMode('card'));
+    document.getElementById('tabBrush').addEventListener('click', () => setMode('brush'));
+    gridCheck.addEventListener('change', () => {
+      if (currentMode === 'brush') guideGrid.classList.toggle('hidden', !gridCheck.checked);
+    });
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    }
+
+    function saveCanvasState() {
+      historyStack.push(canvas.toDataURL());
+      if (historyStack.length > 25) historyStack.shift();
+    }
+
+    canvas.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      canvasHint.classList.add('hidden');
+      saveCanvasState();
+      drawing = true;
+      const p = getPos(e);
+      lastX = p.x; lastY = p.y;
+      lastTime = Date.now();
+      lastWidth = brushSize;
+
+      ctx.fillStyle = '#1c1917';
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, brushSize * 0.45, 0, Math.PI * 2);
+      ctx.fill();
+      canvas.setPointerCapture(e.pointerId);
+    });
+
+    canvas.addEventListener('pointermove', e => {
+      if (!drawing) return;
+      e.preventDefault();
+      const p = getPos(e);
+      const now = Date.now();
+      const dist = Math.hypot(p.x - lastX, p.y - lastY);
+      const dt = Math.max(now - lastTime, 1);
+      const speed = dist / dt;
+
+      const targetWidth = Math.max(brushSize * 0.42, Math.min(brushSize * 1.25, brushSize * (1.2 - speed * 0.35)));
+      const width = lastWidth * 0.65 + targetWidth * 0.35;
+
+      ctx.strokeStyle = '#1c1917';
+      ctx.lineWidth = width;
+      ctx.beginPath();
+      ctx.moveTo(lastX, lastY);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+
+      lastX = p.x; lastY = p.y;
+      lastTime = now;
+      lastWidth = width;
+    });
+
+    canvas.addEventListener('pointerup', () => { drawing = false; });
+    canvas.addEventListener('pointercancel', () => { drawing = false; });
+
+    document.getElementById('undoBtn').addEventListener('click', () => {
+      if (historyStack.length === 0) return;
+      const prev = historyStack.pop();
+      const rect = scrollPaper.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      const img = new Image();
+      img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+      img.src = prev;
+      if (historyStack.length === 0) canvasHint.classList.remove('hidden');
+    });
+
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      const rect = scrollPaper.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      historyStack = [];
+      canvasHint.classList.remove('hidden');
+    });
+
+    document.getElementById('btnLangRu').addEventListener('click', () => setLanguage('ru'));
+    document.getElementById('btnLangJa').addEventListener('click', () => setLanguage('ja'));
+    document.getElementById('furiganaCheck').addEventListener('change', e => {
+      document.body.classList.toggle('hide-furigana', !e.target.checked);
+    });
+
+    document.querySelectorAll('#bgRow .chip-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#bgRow .chip-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        scrollPaper.className = `scroll-paper ${btn.dataset.bg}`;
+      });
+    });
+
+    document.querySelectorAll('[data-dir]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-dir]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentDir = btn.dataset.dir;
+        updateCalligraphyDisplay();
+      });
+    });
+
+    document.querySelectorAll('[data-size]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-size]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        brushSize = Number(btn.dataset.size);
+      });
+    });
+
+    customWordInput.addEventListener('input', e => {
+      currentWord = e.target.value.trim() || '夢';
+      updateCalligraphyDisplay();
+      renderWords();
+    });
+
+    authorInput.addEventListener('input', e => {
+      const val = e.target.value.trim();
+      if (val) {
+        authorNameDisplay.textContent = `${val} 書`;
+        authorNameDisplay.classList.remove('hidden');
+      } else {
+        authorNameDisplay.classList.add('hidden');
+      }
+    });
+
+    document.getElementById('saveBtn').addEventListener('click', async () => {
+      const gridWasVisible = !guideGrid.classList.contains('hidden');
+      guideGrid.classList.add('hidden');
+      canvasHint.classList.add('hidden');
+
+      hankoStamp.classList.add('stamped');
+      setTimeout(() => hankoStamp.classList.remove('stamped'), 250);
+
+      try {
+        const out = await html2canvas(scrollExport, {
+          scale: 2,
+          backgroundColor: '#e7e2d8'
+        });
+        const link = document.createElement('a');
+        link.download = 'kakizome-2027.png';
+        link.href = out.toDataURL('image/png');
+        link.click();
+        showToast(UI[currentLang].savedToast);
+      } catch {
+        showToast('Не удалось сохранить PNG');
+      }
+
+      if (gridWasVisible) guideGrid.classList.remove('hidden');
+      if (currentMode === 'brush' && historyStack.length === 0) {
+        canvasHint.classList.remove('hidden');
+      }
+    });
+
+    setLanguage('ru');
+    updateCalligraphyDisplay();
+  </script>
+</body>
+</html>
