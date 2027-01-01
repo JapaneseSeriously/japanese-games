@@ -465,30 +465,34 @@
       width: 78%;
     }
 
-    .author-col {
+   .author-col {
       position: absolute;
       bottom: 18px;
       left: 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 14px; /* увеличенный отступ */
       pointer-events: none;
       z-index: 4;
     }
 
     .author-name {
       writing-mode: vertical-rl;
+      text-orientation: upright;
       font-family: 'Yuji Syuku', 'Marck Script', cursive;
       font-size: 13.5px;
       letter-spacing: 0.1em;
       color: #2c2723;
       line-height: 1.15;
+      margin-bottom: 6px; /* дополнительная страховка для html2canvas */
+      padding-bottom: 4px;
     }
 
     .hanko-stamp {
       width: 30px;
       height: 30px;
+      flex-shrink: 0;
       border: 1.6px solid var(--vermilion);
       border-radius: 3px;
       background: rgba(185, 51, 38, 0.9);
@@ -498,7 +502,6 @@
       transform: rotate(-3deg);
       transition: transform 0.2s ease;
     }
-
     .hanko-stamp.stamped {
       transform: rotate(-3deg) scale(1.25);
     }
@@ -514,7 +517,6 @@
       pointer-events: none;
       z-index: 4;
     }
-
     .ink-still-life {
       width: 100%;
       display: flex;
