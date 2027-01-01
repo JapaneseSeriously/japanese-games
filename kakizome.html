@@ -434,7 +434,9 @@
     .calligraphy-text.dir-vertical {
       writing-mode: vertical-rl;
       text-orientation: upright;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.08em;
+      padding: 10px 14px;
+      max-height: 92%;
     }
 
    .calligraphy-text.dir-horizontal {
@@ -1040,9 +1042,14 @@
       calligraphyText.textContent = currentWord || ' ';
       calligraphyText.className = `calligraphy-text ${currentDir}`;
       const len = currentWord.length;
-      calligraphyText.style.whiteSpace = (currentDir === 'dir-horizontal' && len <= 4) ? 'nowrap' : 'normal';
+      calligraphyText.style.whiteSpace = len <= 4 ? 'nowrap' : 'normal';
+
       if (currentDir === 'dir-vertical') {
-        calligraphyText.style.fontSize = len === 1 ? '92px' : len === 2 ? '76px' : len <= 4 ? '52px' : '36px';
+        calligraphyText.style.fontSize =
+          len === 1 ? 'clamp(64px, 22vw, 92px)' :
+          len === 2 ? 'clamp(52px, 18vw, 76px)' :
+          len <= 4 ? 'clamp(34px, 11.5vw, 52px)' :
+          'clamp(24px, 8vw, 36px)';
       } else {
         calligraphyText.style.fontSize =
           len === 1 ? 'clamp(64px, 22vw, 90px)' :
