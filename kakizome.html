@@ -437,9 +437,11 @@
       letter-spacing: 0.12em;
     }
 
-    .calligraphy-text.dir-horizontal {
+   .calligraphy-text.dir-horizontal {
       writing-mode: horizontal-tb;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
+      padding: 14px 10px;
+      max-width: 96%;
     }
 
     #drawCanvas {
@@ -1038,10 +1040,11 @@
       calligraphyText.textContent = currentWord || ' ';
       calligraphyText.className = `calligraphy-text ${currentDir}`;
       const len = currentWord.length;
+      calligraphyText.style.whiteSpace = (currentDir === 'dir-horizontal' && len <= 4) ? 'nowrap' : 'normal';
       if (currentDir === 'dir-vertical') {
         calligraphyText.style.fontSize = len === 1 ? '92px' : len === 2 ? '76px' : len <= 4 ? '52px' : '36px';
       } else {
-        calligraphyText.style.fontSize = len === 1 ? '90px' : len === 2 ? '68px' : len <= 4 ? '44px' : '30px';
+        calligraphyText.style.fontSize = len === 1 ? '90px' : len === 2 ? '68px' : len <= 4 ? '36px' : '24px';
       }
     }
 
